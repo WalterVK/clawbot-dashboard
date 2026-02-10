@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <h1 id="greeting">Good Evening</h1>
+                <span id="current-date"></span>
+            </div>
+            <div class="header-right">
+                <button class="btn-icon" onclick="refreshDashboard()" title="Refresh">
+                    <i class="fas fa-sync-alt"></i>
+                </button>
+                <button class="btn-icon" onclick="editDashboard()" title="Edit Dashboard">
+                    <i class="fas fa-edit"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Quick Stats -->
+        <section class="stats-row">
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #e8f5e9;">
+                    <i class="fas fa-dollar-sign" style="color: #2e7d32;"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-label">Today's Sales</span>
+                    <span class="stat-value" id="today-sales">$0</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #fff3e0;">
+                    <i class="fas fa-calendar-check" style="color: #ef6c00;"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-label">Events Today</span>
+                    <span class="stat-value" id="events-count">0</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #e3f2fd;">
+                    <i class="fas fa-tasks" style="color: #1565c0;"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-label">Tasks Left</span>
+                    <span class="stat-value" id="tasks-count">0</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #fce4ec;">
+                    <i class="fas fa-heart" style="color: #c2185b;"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-label">Focus</span>
+                    <span class="stat-value" id="focus-area">--</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Grid -->
+        <div class="main-grid">
+            <!-- News Section -->
+            <section class="card news-card">
+                <div class="card-header">
+                    <h2><i class="fas fa-newspaper"></i> Top News</h2>
+                    <button class="btn-small" onclick="fetchNews()">Refresh</button>
+                </div>
+                <div class="card-body">
+                    <div id="news-list" class="news-list">
+                        <p class="loading">Loading news...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Projects Status Section -->
+            <section class="card projects-card">
+                <div class="card-header">
+                    <h2><i class="fas fa-tasks"></i> Active Projects</h2>
+                    <button class="btn-small" onclick="editProjects()">Edit</button>
+                </div>
+                <div class="card-body">
+                    <div id="projects-list" class="projects-list">
+                        <p class="loading">Loading projects...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Calendar Section -->
+            <section class="card calendar-card">
+                <div class="card-header">
+                    <h2><i class="fas fa-calendar-alt"></i> Today's Schedule</h2>
+                </div>
+                <div class="card-body">
+                    <div id="calendar-events" class="events-list">
+                        <p class="loading">Loading calendar...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tasks Section -->
+            <section class="card tasks-card">
+                <div class="card-header">
+                    <h2><i class="fas fa-check-circle"></i> Today's Tasks</h2>
+                    <button class="btn-small" onclick="addTask()">+ Add</button>
+                </div>
+                <div class="card-body">
+                    <div id="tasks-list" class="tasks-list">
+                        <p class="loading">Loading tasks...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Gumroad Section -->
+            <section class="card gumroad-card">
+                <div class="card-header">
+                    <h2><i class="fas fa-shopping-cart"></i> Gumroad Status</h2>
+                    <a href="https://gumroad.com/dashboard" target="_blank" class="btn-small">Open</a>
+                </div>
+                <div class="card-body">
+                    <div id="gumroad-stats" class="gumroad-stats">
+                        <p class="loading">Loading Gumroad data...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Notes Section (Editable) -->
+            <section class="card notes-card">
+                <div class="card-header">
+                    <h2><i class="fas fa-sticky-note"></i> Today's Notes</h2>
+                    <button class="btn-small" onclick="saveNotes()">Save</button>
+                </div>
+                <div class="card-body">
+                    <textarea id="daily-notes" class="notes-textarea" placeholder="Jot down your thoughts, ideas, priorities..."></textarea>
+                </div>
+            </section>
+
+            <!-- Quick Links -->
+            <section class="card links-card">
+                <div class="card-header">
+                    <h2><i class="fas fa-link"></i> Quick Links</h2>
+                    <button class="btn-small" onclick="editLinks()">Edit</button>
+                </div>
+                <div class="card-body">
+                    <div id="quick-links" class="links-grid">
+                        <!-- Links populated by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Income Streams -->
+            <section class="card income-card">
+                <div class="card-header">
+                    <h2><i class="fas fa-chart-line"></i> Income Streams</h2>
+                </div>
+                <div class="card-body">
+                    <div id="income-streams" class="income-list">
+                        <p class="loading">Loading income data...</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <span>Dashboard v1.0</span>
+            <span>Last updated: <span id="last-update"></span></span>
+        </footer>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="edit-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Dashboard</h3>
+                <button class="close" onclick="closeEditModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <label>Focus Area for Today:</label>
+                <input type="text" id="focus-input" placeholder="e.g., Complete estate forms review">
+                
+                <label>Quick Links (one per line: name|url):</label>
+                <textarea id="links-input" rows="6" placeholder="Gumroad|https://gumroad.com&#10;GitHub|https://github.com"></textarea>
+                
+                <label>Income Streams (one per line: name|current_value):</label>
+                <textarea id="income-input" rows="4" placeholder="Gumroad|$0&#10;Investments|$0"></textarea>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeEditModal()">Cancel</button>
+                <button class="btn-primary" onclick="saveEdits()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
