@@ -435,20 +435,17 @@ window.editProjects = editProjects;
 
 async function fetchNews() {
     const container = document.getElementById('news-list');
-    container.innerHTML = '<p class="loading">Loading news...</p>';
+    container.innerHTML = '<p class="loading">Loading market news...</p>';
     
-    // Try to fetch news from a simple RSS feed or API
+    // Try to fetch from Yahoo Finance RSS
     try {
-        // Using a simple news API endpoint
-        const response = await fetch('https://api.allorigins.win/raw?url=https://feeds.bbci.co.uk/news/rss.xml');
+        const response = await fetch('https://api.allorigins.win/raw?url=https://finance.yahoo.com/news/rssindex');
         const text = await response.text();
         
-        // Parse RSS feed
         const parser = new DOMParser();
         const xml = parser.parseFromString(text, 'text/xml');
         const items = xml.querySelectorAll('item');
         
-        // Get top 5 headlines
         const headlines = [];
         items.forEach((item, index) => {
             if (index < 5) {
@@ -461,11 +458,10 @@ async function fetchNews() {
         
         renderNews(headlines);
     } catch (error) {
-        // Fallback to sample news if fetch fails
         console.error('News fetch error:', error);
         renderNews([
-            { title: 'Unable to fetch news - check connection', link: '#' },
-            { title: 'Configure news API for live updates', link: '#' }
+            { title: 'Unable to fetch market news', link: '#' },
+            { title: 'Check your internet connection', link: '#' }
         ]);
     }
 }
